@@ -1,6 +1,8 @@
-const VERSION='v7';
+const VERSION='v8';
 const CACHE='shell-cove-'+VERSION;
 const FILES=['./','index.html','manifest.json','fonts/baloo-2-latin-600-normal.woff2','fonts/baloo-2-latin-800-normal.woff2','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'];
+// character voices, one file per game
+'menu num abc cove walk castle sky sand picnic'.split(' ').forEach(k=>FILES.push('audio/'+k+'.mp3'));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(FILES.map(f=>fetch(f,{cache:'reload'}).then(r=>{if(r.ok)return c.put(f,r)}).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const isPage=req=>req.mode==='navigate'||/\/(index\.html)?$/.test(new URL(req.url).pathname);
