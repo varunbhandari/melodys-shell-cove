@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chalo India!</title>
+<meta name="claude:search" content="A children's train game across India. Kids tap the wheels to drive a colorful royal train between eleven stops on a map, hear a train manager tell stories about each place, and play a two-player activity at each one: kites, langar, Rakhi, Diwali lamps, Holi colors and more.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8c1f38">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game">
+ <svg id="bg" class="lay" preserveAspectRatio="xMidYMid meet"></svg>
+ <canvas id="paint" class="lay"></canvas>
+ <svg id="fg" class="lay" preserveAspectRatio="xMidYMid meet"></svg>
+ <canvas id="fx" class="lay"></canvas>
+ <div id="cap" aria-live="polite"></div>
+ <button id="home" class="hud" aria-label="Hold to go to the map"><svg viewBox="0 0 40 40"><path d="M6 10l9-4 10 4 9-4v24l-9 4-10-4-9 4z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M15 6v24M25 10v24" stroke="currentColor" stroke-width="3"/></svg><i></i></button>
+ <button id="gear" class="hud" aria-label="Grown-ups: hold to open settings"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="6" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M20 5v6M20 29v6M5 20h6M29 20h6M9.4 9.4l4.2 4.2M26.4 26.4l4.2 4.2M30.6 9.4l-4.2 4.2M13.6 26.4l-4.2 4.2" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><i></i></button>
+ <div id="iris"></div>
+ <div id="turn"><div>Turn your tablet sideways to ride the train</div></div>
+ <div id="panel" hidden></div>
+</div>
+<script>
+// on the website the game saves itself for offline play
+window.SITE={offline:false};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>{SITE.offline=true}).catch(()=>{})}
+</script>
+<script src="data.js"></script><script src="voices.js"></script>
+<script src="art.js"></script><script src="scenes.js"></script>
+<script src="engine.js"></script><script src="stops.js"></script><script src="main.js"></script>
+</body>
+</html>

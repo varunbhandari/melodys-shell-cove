@@ -170,8 +170,8 @@ svg{display:block}
 @keyframes pulse{from{scale:1}to{scale:1.07}}
 #title p{margin:0;font-size:15px;font-weight:600;opacity:.92;max-width:34em}
 #menu{background:radial-gradient(ellipse at 50% 40%,rgba(10,60,110,.1),rgba(8,40,80,.6));gap:clamp(12px,2vw,28px)}
-#menu.on{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;align-content:center}
-.card{width:min(27vw,44vh,330px);aspect-ratio:1.15;border:0;border-radius:36px;padding:0;overflow:hidden;cursor:pointer;box-shadow:0 12px 0 rgba(0,40,80,.35),0 24px 50px rgba(0,30,70,.35);background:#fff;position:relative;transition:transform .15s}
+#menu.on{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;padding:0 2vw}
+.card{width:min(21vw,42vh,300px);aspect-ratio:1.15;border:0;border-radius:36px;padding:0;overflow:hidden;cursor:pointer;box-shadow:0 12px 0 rgba(0,40,80,.35),0 24px 50px rgba(0,30,70,.35);background:#fff;position:relative;transition:transform .15s}
 .card:active{transform:translateY(8px) scale(.98)}
 .card svg{width:100%;height:100%}
 .card span{position:absolute;left:0;right:0;bottom:10px;font-weight:800;font-size:clamp(17px,2.2vw,28px);color:#fff;text-shadow:0 3px 0 rgba(0,40,80,.5)}
@@ -657,7 +657,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd23f;outline-offse
 <div class="tag">Ocean games</div>
 <button id="play" aria-label="Play"><svg width="72" height="80" viewBox="0 0 72 80"><path d="M12 8 L64 40 L12 72Z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/></svg></button>
 <p id="offl" style="display:none">Ready to play offline.</p>
-<p style="font-size:13px;opacity:.75">Version 8</p>
+<p style="font-size:13px;opacity:.75">Version 9</p>
 <p>Grown-ups: press and hold the gear in the corner for 3 seconds to change settings.</p>
 </div>
 
@@ -680,6 +680,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd23f;outline-offse
 <button class="card" id="go6" aria-label="Royal Picnic: animals">
 <svg viewBox="0 0 380 330"><rect width="380" height="330" fill="#8fd8f7"/><circle cx="70" cy="66" r="34" fill="#ffe066"/><path d="M0 170 Q100 140 200 160 T380 150 V330 H0Z" fill="#e6cd6c"/><path d="M0 220 Q110 170 220 200 T380 190 V330 H0Z" fill="#5cc04f"/><path d="M150 330 Q230 270 180 240 Q150 220 210 200 L226 202 Q190 226 222 244 Q270 270 230 330Z" fill="#f3dcaa"/><g transform="translate(300,238)" stroke="#c9b496" stroke-width="4" stroke-linejoin="round"><path d="M-44 0 V-70 H44 V0Z" fill="#fff6e6"/><path d="M-54 0 V-96 H-26 V0Z M26 0 V-96 H54 V0Z" fill="#fff6e6"/><path d="M-60 -96 L-40 -136 L-20 -96Z M20 -96 L40 -136 L60 -96Z" fill="#ff86ae" stroke="#c03a6c"/><path d="M-16 0 V-30 Q0 -50 16 -30 V0Z" fill="#a5662b"/></g><g id="cardKing" transform="translate(128,178) scale(.78)"></g></svg>
 <span>Royal Picnic</span></button>
+<button class="card" id="go7" aria-label="Chalo India: a train trip"><img src="chalo-india/icons/icon-512.png" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block;pointer-events:none"><span>Chalo India!</span></button>
 </div>
 
 <div id="settings" class="ov" role="dialog" aria-modal="true" aria-labelledby="setH">
@@ -3376,6 +3377,7 @@ $('#go3').addEventListener('click',()=>startLevel(3));
 $('#go4').addEventListener('click',()=>startLevel(4));
 $('#go5').addEventListener('click',()=>startLevel(5));
 $('#go6').addEventListener('click',()=>startLevel(6));
+$('#go7').addEventListener('click',()=>{hush();SFX.sparkle();setTimeout(()=>{location.href='chalo-india/'},250)}); // its own game, in its own folder
 $('#play').addEventListener('click',()=>{
  initAudio();
  if(hasTTS){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}
