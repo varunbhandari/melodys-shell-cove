@@ -681,6 +681,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd23f;outline-offse
 <svg viewBox="0 0 380 330"><rect width="380" height="330" fill="#8fd8f7"/><circle cx="70" cy="66" r="34" fill="#ffe066"/><path d="M0 170 Q100 140 200 160 T380 150 V330 H0Z" fill="#e6cd6c"/><path d="M0 220 Q110 170 220 200 T380 190 V330 H0Z" fill="#5cc04f"/><path d="M150 330 Q230 270 180 240 Q150 220 210 200 L226 202 Q190 226 222 244 Q270 270 230 330Z" fill="#f3dcaa"/><g transform="translate(300,238)" stroke="#c9b496" stroke-width="4" stroke-linejoin="round"><path d="M-44 0 V-70 H44 V0Z" fill="#fff6e6"/><path d="M-54 0 V-96 H-26 V0Z M26 0 V-96 H54 V0Z" fill="#fff6e6"/><path d="M-60 -96 L-40 -136 L-20 -96Z M20 -96 L40 -136 L60 -96Z" fill="#ff86ae" stroke="#c03a6c"/><path d="M-16 0 V-30 Q0 -50 16 -30 V0Z" fill="#a5662b"/></g><g id="cardKing" transform="translate(128,178) scale(.78)"></g></svg>
 <span>Royal Picnic</span></button>
 <button class="card" id="go7" aria-label="Chalo India: a train trip"><img src="chalo-india/icons/icon-512.png" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block;pointer-events:none"><span>Chalo India!</span></button>
+<button class="card" id="go8" aria-label="I Spy L.A.: a photo walk"><img src="i-spy-la/icons/icon-512.png" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block;pointer-events:none"><span>I Spy L.A.</span></button>
 </div>
 
 <div id="settings" class="ov" role="dialog" aria-modal="true" aria-labelledby="setH">
@@ -3378,6 +3379,7 @@ $('#go4').addEventListener('click',()=>startLevel(4));
 $('#go5').addEventListener('click',()=>startLevel(5));
 $('#go6').addEventListener('click',()=>startLevel(6));
 $('#go7').addEventListener('click',()=>{hush();SFX.sparkle();setTimeout(()=>{location.href='chalo-india/'},250)}); // its own game, in its own folder
+$('#go8').addEventListener('click',()=>{hush();SFX.sparkle();setTimeout(()=>{location.href='i-spy-la/'},250)}); // its own game, in its own folder
 $('#play').addEventListener('click',()=>{
  initAudio();
  if(hasTTS){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}
