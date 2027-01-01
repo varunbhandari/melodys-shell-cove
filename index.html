@@ -3387,6 +3387,11 @@ $('#play').addEventListener('click',()=>{
  SFX.sparkle();goMenu();
 });
 
+// coming back from a game in its own folder (../#menu): open the menu straight away, and start the sound on the first tap
+if(location.hash==='#menu'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ $('#title').classList.remove('on');$('#menu').classList.add('on');$('#home').style.display='none';state='menu';
+ addEventListener('click',e=>{initAudio();if(hasTTS){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}if(!e.target.closest('button'))goMenu()},{capture:true,once:true})}
+
 /* ---------- hold buttons ---------- */
 const tip=$('#tip');let tipT=null;
 const showTip=(btn,t)=>{const r=btn.getBoundingClientRect();tip.textContent=t;tip.style.left=r.left<innerWidth/2?(r.right+12)+'px':'auto';tip.style.right=r.left<innerWidth/2?'auto':(innerWidth-r.left+12)+'px';tip.classList.add('on');clearTimeout(tipT);tipT=setTimeout(()=>tip.classList.remove('on'),1800)};

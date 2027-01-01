@@ -1,4 +1,4 @@
-const VERSION='v10';
+const VERSION='v11';
 const CACHE='shell-cove-'+VERSION;
 const FILES=['./','index.html','manifest.json','fonts/baloo-2-latin-600-normal.woff2','fonts/baloo-2-latin-800-normal.woff2','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png','chalo-india/icons/icon-512.png','i-spy-la/icons/icon-512.png'];
 // character voices, one file per game
