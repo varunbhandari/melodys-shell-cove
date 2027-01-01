@@ -1,6 +1,6 @@
 // I Spy L.A. saves every file as one complete set, so pictures, code and voices always match.
 // A new version downloads in the background and takes over the next time the game is opened.
-const CACHE='i-spy-la-7ff4e21fa3';
+const CACHE='i-spy-la-1a63ba8d6b';
 const FILES=["audio.js", "audio/abc.mp3", "audio/city.mp3", "audio/common.mp3", "audio/m_city.mp3", "audio/m_park.mp3", "audio/m_title.mp3", "audio/m_topanga.mp3", "audio/m_trail.mp3", "audio/park.mp3", "audio/topanga.mp3", "audio/trail.mp3", "data.js", "fonts/baloo-2-latin-600-normal.woff2", "fonts/baloo-2-latin-800-normal.woff2", "game.js", "icons/city.jpg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/park.jpg", "icons/topanga.jpg", "icons/trail.jpg", "index.html", "lib/three.core.min.js", "lib/three.module.min.js", "manifest.json", "models.js", "p_city.bin", "p_city.json", "p_common.bin", "p_common.json", "p_park.bin", "p_park.json", "p_topanga.bin", "p_topanga.json", "p_trail.bin", "p_trail.json", "style.css", "voices.json", "worlds.js"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{for(const f of FILES){const r=await fetch(f,{cache:'reload'});if(!r.ok)throw new Error(f);await c.put(f,r)}}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('i-spy-la-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
